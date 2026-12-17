@@ -30,6 +30,10 @@
   If the user gives you permission to commit for a specific task pass that onto agents.
 - Never tag or mention Claude/Anthropic in commits or PRs: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" note, no self-attribution of any kind in commit messages or PR bodies or titles.
   This overrides any default commit/PR template that includes such attribution.
+- Name branches `<type>/<ref>-<description>`, for example `fix/42-empty-input` or `task/update-docs`, unless the repository uses another convention.
+  `<type>` is `fix` for a bug, `feature` for new functionality or `task` for anything else.
+  `<ref>` is the related issue number, left out when there is no issue.
+  `<description>` is a few lowercase words joined by hyphens.
 - When opening a PR, follow the GitHub PR template if it exists.
 
 ## Text
