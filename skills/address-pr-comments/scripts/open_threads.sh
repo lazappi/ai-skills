@@ -1,15 +1,28 @@
 #!/usr/bin/env bash
-# Print the unresolved review threads on a GitHub pull request.
-# Usage: open_threads.sh <pr-number> [owner/repo]
+# Print the unresolved review threads on one or more GitHub pull requests.
+# Usage: open_threads.sh <pr-number>... [owner/repo]
+# The repo defaults to the one in the current folder.
 set -o errexit -o nounset -o pipefail
 
-if [ "$#" -lt 1 ]; then
-  echo "usage: $0 <pr-number> [owner/repo]" >&2
+usage() {
+  echo "usage: $0 <pr-number>... [owner/repo]" >&2
   exit 2
-fi
+}
 
-pr="$1"
-repo="${2:-$(gh repo view --json nameWithOwner --jq .nameWithOwner)}"
+prs=""
+repo=""
+for arg in "$@"; do
+  case "$arg" in
+    */*) repo="$arg" ;;
+    "" | *[!0-9]*) usage ;;
+    *) prs="$prs $arg" ;;
+  esac
+done
+[ -n "$prs" ] || usage
+
+if [ -z "$repo" ]; then
+  repo="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
+fi
 owner="${repo%%/*}"
 name="${repo#*/}"
 
@@ -34,10 +47,15 @@ query='query($owner: String!, $name: String!, $pr: Int!, $cursor: String) {
   }
 }'
 
-gh api graphql --paginate \
-  -f query="$query" -F owner="$owner" -F name="$name" -F pr="$pr" \
-  --jq '.data.repository.pullRequest.reviewThreads.nodes[]
-    | select(.isResolved | not)
-    | "== \(.path):\(.line // .originalLine // "?")\(if .isOutdated then " (outdated)" else "" end)\n"
-      + ([.comments.nodes[] | "-- \(.author.login // "ghost"): \(.body)\n   \(.url)"] | join("\n"))
-      + "\n"'
+for pr in $prs; do
+  echo "#### PR $pr ($repo)"
+  threads="$(gh api graphql --paginate \
+    -f query="$query" -F owner="$owner" -F name="$name" -F pr="$pr" \
+    --jq '.data.repository.pullRequest.reviewThreads.nodes[]
+      | select(.isResolved | not)
+      | "== \(.path):\(.line // .originalLine // "?")\(if .isOutdated then " (outdated)" else "" end)\n"
+        + ([.comments.nodes[] | "-- \(.author.login // "ghost"): \(.body)\n   \(.url)"] | join("\n"))
+        + "\n"')"
+  echo "${threads:-No open threads}"
+  echo
+done
