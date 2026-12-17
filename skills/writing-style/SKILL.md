@@ -32,7 +32,8 @@ Use these rules where there is no existing guidance, and for new documents.
 
 ## Structure
 
-- In Markdown and Quarto files, put each sentence on its own line, unless the file already wraps differently
+- In Markdown and Quarto files, put each sentence on its own line, unless the file already wraps differently.
+  Text posted to GitHub is different, see [Commits, PRs and issues](#commits-prs-and-issues).
 - Use sentence case for headings ("Running checks")
 - Use a list for steps, options or parallel items, and a paragraph for an argument or explanation
 - Use a table only when items share two or more attributes
@@ -42,6 +43,9 @@ Use these rules where there is no existing guidance, and for new documents.
 
 ## Commits, PRs and issues
 
+- **Line breaks**: in issue, PR and comment text, put each paragraph and each list item on one line, however many sentences it has.
+  GitHub shows every line break in this text, so one sentence per line looks broken.
+  This also applies to a draft saved in a Markdown file to post later.
 - **Commits**: follow the repo's history and any template, including gitmoji or conventional prefixes where the repo uses them.
   Write a short imperative subject ("Add retry to the HTTP client"), and add a body only when the why isn't obvious from the diff.
 - **PRs**: follow the repo's PR template if there is one.

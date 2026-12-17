@@ -51,7 +51,7 @@ Done when the reproduction fails as described.
 
 Keep it brief: a title that names the symptom, then the template sections.
 Follow the `writing-style` skill when it is installed.
-One exception: Use one line per paragraph as new lines between sentences are shown on GitHub.
+Put each paragraph and list item on one line, because GitHub shows every line break in issue text.
 Show the draft in the reply, or write it to a file the user names.
 
 Post it with `gh issue create --repo <owner/repo> --title <title> --body-file <file>` only after the user asks, and give them the issue URL.
