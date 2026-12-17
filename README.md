@@ -63,6 +63,7 @@ Skills uploaded there also sync to Claude Code sessions signed in to the same ac
 | Skill | Use it for | Adds over |
 | - | - | - |
 | `address-pr-comments` | Working through the open review comments and failing checks on a GitHub PR, one at a time, with drafted replies | `code-review` and `pr-review-toolkit`, which write reviews rather than act on existing ones |
+| `commit-gated-plan` | Planning work as commit-sized tasks, then implementing one at a time and stopping for the user to review and commit, with stacked PRs | `superpowers` planning skills, which commit by themselves and run through the tasks without pausing |
 | `draft-github-issue` | Drafting an issue for this repo or an upstream one from its template, with a duplicate search and a minimal reproduction | `writing-style`, which sets the tone but does not find templates or build a reproduction |
 | `harvest-skills` | Mining instructions, installed skills and prompt history across projects for skill candidates, then drafting the approved ones | `session-retrospective`, which looks at one session rather than many projects |
 | `phase-review` | Reviewing a finished phase against its plan into a severity-ranked review file, then fixing from it | `code-review`, which reviews diffs rather than a phase against its plan and writes no file |
