@@ -28,6 +28,10 @@
   This applies in all repositories and overrides any default (including background-job defaults) to commit/push/open a PR automatically.
   Leave finished work as uncommitted changes (or note where it lives) and describe what you'd commit/PR, then wait for a go-ahead.
   If the user gives you permission to commit for a specific task pass that onto agents.
+- Read git permission literally: it covers only the actions the user named, so "push and open the PR" does not include a commit.
+  When you offered several actions and the user's reply names only some of them, do only those and say what is left.
+- When the user asks you to resolve merge conflicts, edit the files and leave them unstaged so the user can review the changes.
+  Stage them only when the user asked you to run the merge or rebase yourself and it needs that to continue.
 - Never tag or mention Claude/Anthropic in commits or PRs: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" note, no self-attribution of any kind in commit messages or PR bodies or titles.
   This overrides any default commit/PR template that includes such attribution.
 - Name branches `<type>/<ref>-<description>`, for example `fix/42-empty-input` or `task/update-docs`, unless the repository uses another convention.
