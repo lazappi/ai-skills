@@ -29,9 +29,11 @@ find <code-folder> -maxdepth 4 \( -name AGENTS.md -o -name CLAUDE.md -o -name GE
 ## Usage history
 
 - **Claude Code prompts**: `~/.claude/history.jsonl`, one JSON object per prompt with `display` (the prompt) and `project` (its folder).
-  Run `scripts/prompt_patterns.py` on it.
+  It can miss prompts from editor extensions and the desktop app, so read it together with the transcripts.
 - **Claude Code transcripts**: `~/.claude/projects/<folder>/*.jsonl`, one file per session.
-  These are large: search them for specific words (corrections such as "no,", "instead", "again") rather than reading them whole.
+  Old ones are deleted after a set time.
+  `scripts/prompt_patterns.py` takes the whole `~/.claude/projects` folder and reads only the typed prompts.
+  To see how the work went, search for specific words (corrections such as "no,", "instead", "again") rather than reading them whole.
 - **Codex**: `~/.codex/history.jsonl` and session logs in `~/.codex/sessions/`
 - **Gemini CLI**: checkpoints and logs under `~/.gemini/tmp/`
 - **OpenCode**: session data under `~/.local/share/opencode/`

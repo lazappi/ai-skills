@@ -17,9 +17,10 @@ Ask the user, unless the request already says:
 
 - Which code folders to search, and any projects to leave out
 - Which tools they use, so you know which history to read
+- Whether to cover everything or only the work since an earlier harvest
 - Where new skills should go (a skills repo, `~/.claude/skills/` or one project)
 
-Done when you know the folders, the tools and the destination.
+Done when you know the folders, the tools, the period and the destination.
 
 ## 2. Gather the evidence
 
@@ -27,17 +28,19 @@ Read [references/sources.md](references/sources.md) for where each tool keeps in
 
 1. Collect the global instructions and every project instruction file in scope
 2. List the skills, commands, subagents and plugins already installed, with their descriptions
-3. Run the prompt history through the bundled script:
+3. Run the prompt history and the session transcripts through the bundled script:
 
    ```bash
-   python3 scripts/prompt_patterns.py ~/.claude/history.jsonl
+   python3 scripts/prompt_patterns.py ~/.claude/history.jsonl ~/.claude/projects
    ```
 
+   Use both, because neither is complete: the history can miss prompts typed in editor extensions and the desktop app, and old transcripts are deleted.
    It prints prompt patterns used three or more times, ranked by how many projects they appear in.
-   Lower `--min-count` for a short history, and raise `--words` to split a broad pattern.
+   Lower `--min-count` for a short history, raise `--words` to split a broad pattern and add `--since YYYY-MM-DD` to cover only new work.
+   Run it again with `--words 1 --min-words 1` to find short prompts that drive a workflow, such as "committed, next".
 4. For promising patterns, search the session transcripts for how the work actually went: the steps taken, the corrections the user made, the commands that were repeated
 
-Done when every instruction file in scope has been read and the history has been run through the script.
+Done when every instruction file in scope has been read and the history and transcripts have been run through the script.
 
 ## 3. Find candidates
 
